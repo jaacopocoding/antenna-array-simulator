@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Antenna Array Simulator</title>
+    <meta name="description" content="Far-field radiation patterns of antennas and arrays from analytical formulas: dipoles, linear and planar arrays, amplitude tapering, Friis link budget." />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23e1f5ee'/%3E%3Cpath d='M16.00 11.17 L16.13 11.17 L16.25 11.17 L16.38 11.18 L16.51 11.19 L16.63 11.21 L16.75 11.23 L16.88 11.26 L17.00 11.29 L17.12 11.34 L17.24 11.38 L17.35 11.44 L17.46 11.51 L17.56 11.59 L17.66 11.68 L17.74 11.79 L17.82 11.91 L17.89 12.04 L17.94 12.19 L17.98 12.36 L17.99 12.54 L17.99 12.75 L17.97 12.97 L17.92 13.20 L17.85 13.46 L17.75 13.73 L17.61 14.01 L17.44 14.31 L17.24 14.62 L17.00 14.95 L16.72 15.28 L16.41 15.62 L16.05 15.96 L16.35 15.70 L16.79 15.36 L17.26 15.03 L17.78 14.71 L18.33 14.40 L18.92 14.10 L19.54 13.83 L20.19 13.58 L20.86 13.36 L21.55 13.17 L22.25 13.02 L22.97 12.90 L23.68 12.82 L24.40 12.78 L25.10 12.78 L25.79 12.82 L26.45 12.90 L27.09 13.03 L27.68 13.20 L28.24 13.40 L28.74 13.64 L29.19 13.91 L29.58 14.21 L29.91 14.54 L30.16 14.89 L30.35 15.25 L30.46 15.62 L30.50 16.00 L30.46 16.38 L30.35 16.75 L30.16 17.11 L29.91 17.46 L29.58 17.79 L29.19 18.09 L28.74 18.36 L28.24 18.60 L27.68 18.80 L27.09 18.97 L26.45 19.10 L25.79 19.18 L25.10 19.22 L24.40 19.22 L23.68 19.18 L22.97 19.10 L22.25 18.98 L21.55 18.83 L20.86 18.64 L20.19 18.42 L19.54 18.17 L18.92 17.90 L18.33 17.60 L17.78 17.29 L17.26 16.97 L16.79 16.64 L16.35 16.30 L16.05 16.04 L16.41 16.38 L16.72 16.72 L17.00 17.05 L17.24 17.38 L17.44 17.69 L17.61 17.99 L17.75 18.27 L17.85 18.54 L17.92 18.80 L17.97 19.03 L17.99 19.25 L17.99 19.46 L17.98 19.64 L17.94 19.81 L17.89 19.96 L17.82 20.09 L17.74 20.21 L17.66 20.32 L17.56 20.41 L17.46 20.49 L17.35 20.56 L17.24 20.62 L17.12 20.66 L17.00 20.71 L16.88 20.74 L16.75 20.77 L16.63 20.79 L16.51 20.81 L16.38 20.82 L16.25 20.83 L16.13 20.83 L16.00 20.83 L15.87 20.83 L15.75 20.83 L15.62 20.82 L15.49 20.81 L15.37 20.79 L15.25 20.77 L15.12 20.74 L15.00 20.71 L14.88 20.66 L14.76 20.62 L14.65 20.56 L14.54 20.49 L14.44 20.41 L14.34 20.32 L14.26 20.21 L14.18 20.09 L14.11 19.96 L14.06 19.81 L14.02 19.64 L14.01 19.46 L14.01 19.25 L14.03 19.03 L14.08 18.80 L14.15 18.54 L14.25 18.27 L14.39 17.99 L14.56 17.69 L14.76 17.38 L15.00 17.05 L15.28 16.72 L15.59 16.38 L15.95 16.04 L15.65 16.30 L15.21 16.64 L14.74 16.97 L14.22 17.29 L13.67 17.60 L13.08 17.90 L12.46 18.17 L11.81 18.42 L11.14 18.64 L10.45 18.83 L9.75 18.98 L9.03 19.10 L8.32 19.18 L7.60 19.22 L6.90 19.22 L6.21 19.18 L5.55 19.10 L4.91 18.97 L4.32 18.80 L3.76 18.60 L3.26 18.36 L2.81 18.09 L2.42 17.79 L2.09 17.46 L1.84 17.11 L1.65 16.75 L1.54 16.38 L1.50 16.00 L1.54 15.62 L1.65 15.25 L1.84 14.89 L2.09 14.54 L2.42 14.21 L2.81 13.91 L3.26 13.64 L3.76 13.40 L4.32 13.20 L4.91 13.03 L5.55 12.90 L6.21 12.82 L6.90 12.78 L7.60 12.78 L8.32 12.82 L9.03 12.90 L9.75 13.02 L10.45 13.17 L11.14 13.36 L11.81 13.58 L12.46 13.83 L13.08 14.10 L13.67 14.40 L14.22 14.71 L14.74 15.03 L15.21 15.36 L15.65 15.70 L15.95 15.96 L15.59 15.62 L15.28 15.28 L15.00 14.95 L14.76 14.62 L14.56 14.31 L14.39 14.01 L14.25 13.73 L14.15 13.46 L14.08 13.20 L14.03 12.97 L14.01 12.75 L14.01 12.54 L14.02 12.36 L14.06 12.19 L14.11 12.04 L14.18 11.91 L14.26 11.79 L14.34 11.68 L14.44 11.59 L14.54 11.51 L14.65 11.44 L14.76 11.38 L14.88 11.34 L15.00 11.29 L15.12 11.26 L15.25 11.23 L15.37 11.21 L15.49 11.19 L15.62 11.18 L15.75 11.17 L15.87 11.17Z' fill='%230f6e56'/%3E%3C/svg%3E" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <svg class="logo" viewBox="0 0 32 32" aria-hidden="true">
+          <circle cx="16" cy="16" r="15" class="logo-ring" />
+          <path d="M16.00 11.17 L16.13 11.17 L16.25 11.17 L16.38 11.18 L16.51 11.19 L16.63 11.21 L16.75 11.23 L16.88 11.26 L17.00 11.29 L17.12 11.34 L17.24 11.38 L17.35 11.44 L17.46 11.51 L17.56 11.59 L17.66 11.68 L17.74 11.79 L17.82 11.91 L17.89 12.04 L17.94 12.19 L17.98 12.36 L17.99 12.54 L17.99 12.75 L17.97 12.97 L17.92 13.20 L17.85 13.46 L17.75 13.73 L17.61 14.01 L17.44 14.31 L17.24 14.62 L17.00 14.95 L16.72 15.28 L16.41 15.62 L16.05 15.96 L16.35 15.70 L16.79 15.36 L17.26 15.03 L17.78 14.71 L18.33 14.40 L18.92 14.10 L19.54 13.83 L20.19 13.58 L20.86 13.36 L21.55 13.17 L22.25 13.02 L22.97 12.90 L23.68 12.82 L24.40 12.78 L25.10 12.78 L25.79 12.82 L26.45 12.90 L27.09 13.03 L27.68 13.20 L28.24 13.40 L28.74 13.64 L29.19 13.91 L29.58 14.21 L29.91 14.54 L30.16 14.89 L30.35 15.25 L30.46 15.62 L30.50 16.00 L30.46 16.38 L30.35 16.75 L30.16 17.11 L29.91 17.46 L29.58 17.79 L29.19 18.09 L28.74 18.36 L28.24 18.60 L27.68 18.80 L27.09 18.97 L26.45 19.10 L25.79 19.18 L25.10 19.22 L24.40 19.22 L23.68 19.18 L22.97 19.10 L22.25 18.98 L21.55 18.83 L20.86 18.64 L20.19 18.42 L19.54 18.17 L18.92 17.90 L18.33 17.60 L17.78 17.29 L17.26 16.97 L16.79 16.64 L16.35 16.30 L16.05 16.04 L16.41 16.38 L16.72 16.72 L17.00 17.05 L17.24 17.38 L17.44 17.69 L17.61 17.99 L17.75 18.27 L17.85 18.54 L17.92 18.80 L17.97 19.03 L17.99 19.25 L17.99 19.46 L17.98 19.64 L17.94 19.81 L17.89 19.96 L17.82 20.09 L17.74 20.21 L17.66 20.32 L17.56 20.41 L17.46 20.49 L17.35 20.56 L17.24 20.62 L17.12 20.66 L17.00 20.71 L16.88 20.74 L16.75 20.77 L16.63 20.79 L16.51 20.81 L16.38 20.82 L16.25 20.83 L16.13 20.83 L16.00 20.83 L15.87 20.83 L15.75 20.83 L15.62 20.82 L15.49 20.81 L15.37 20.79 L15.25 20.77 L15.12 20.74 L15.00 20.71 L14.88 20.66 L14.76 20.62 L14.65 20.56 L14.54 20.49 L14.44 20.41 L14.34 20.32 L14.26 20.21 L14.18 20.09 L14.11 19.96 L14.06 19.81 L14.02 19.64 L14.01 19.46 L14.01 19.25 L14.03 19.03 L14.08 18.80 L14.15 18.54 L14.25 18.27 L14.39 17.99 L14.56 17.69 L14.76 17.38 L15.00 17.05 L15.28 16.72 L15.59 16.38 L15.95 16.04 L15.65 16.30 L15.21 16.64 L14.74 16.97 L14.22 17.29 L13.67 17.60 L13.08 17.90 L12.46 18.17 L11.81 18.42 L11.14 18.64 L10.45 18.83 L9.75 18.98 L9.03 19.10 L8.32 19.18 L7.60 19.22 L6.90 19.22 L6.21 19.18 L5.55 19.10 L4.91 18.97 L4.32 18.80 L3.76 18.60 L3.26 18.36 L2.81 18.09 L2.42 17.79 L2.09 17.46 L1.84 17.11 L1.65 16.75 L1.54 16.38 L1.50 16.00 L1.54 15.62 L1.65 15.25 L1.84 14.89 L2.09 14.54 L2.42 14.21 L2.81 13.91 L3.26 13.64 L3.76 13.40 L4.32 13.20 L4.91 13.03 L5.55 12.90 L6.21 12.82 L6.90 12.78 L7.60 12.78 L8.32 12.82 L9.03 12.90 L9.75 13.02 L10.45 13.17 L11.14 13.36 L11.81 13.58 L12.46 13.83 L13.08 14.10 L13.67 14.40 L14.22 14.71 L14.74 15.03 L15.21 15.36 L15.65 15.70 L15.95 15.96 L15.59 15.62 L15.28 15.28 L15.00 14.95 L14.76 14.62 L14.56 14.31 L14.39 14.01 L14.25 13.73 L14.15 13.46 L14.08 13.20 L14.03 12.97 L14.01 12.75 L14.01 12.54 L14.02 12.36 L14.06 12.19 L14.11 12.04 L14.18 11.91 L14.26 11.79 L14.34 11.68 L14.44 11.59 L14.54 11.51 L14.65 11.44 L14.76 11.38 L14.88 11.34 L15.00 11.29 L15.12 11.26 L15.25 11.23 L15.37 11.21 L15.49 11.19 L15.62 11.18 L15.75 11.17 L15.87 11.17Z" class="logo-lobe" />
+          <circle cx="16" cy="16" r="1.7" class="logo-dot" />
+        </svg>
+        <div>
+          <h1>Antenna Array Simulator</h1>
+          <p class="subtitle">Far-field radiation patterns of dipoles, linear arrays and planar arrays, computed from analytical formulas</p>
+        </div>
+      </div>
+    </header>
+    <main class="layout">
+      <aside id="controls" class="panel controls" aria-label="Parameters"></aside>
+      <section class="content">
+        <div id="key" class="panel key" aria-live="polite"></div>
+        <div class="panel">
+          <div class="panel-head">
+            <h2>Polar patterns in the principal planes</h2>
+            <span class="tools">
+              <span class="legend">E and H planes depend on the dipole orientation</span>
+              <button type="button" class="export" data-csv="cuts">CSV</button>
+            </span>
+          </div>
+          <p class="legend ab-legend" id="ab-legend" hidden>
+            <span><i class="sw sw-dash sw-a"></i>A (reference)</span>
+          </p>
+          <div class="polar-grid">
+            <figure>
+              <figcaption><i class="sw sw-xz"></i>xz plane · θ from +z towards +x <span class="plane-tag" id="tag-xz"></span><button type="button" class="export export-sm" data-png="polar-xz" aria-label="Download PNG of the xz plane">PNG</button></figcaption>
+              <div id="polar-xz" class="plot plot-polar"></div>
+            </figure>
+            <figure>
+              <figcaption><i class="sw sw-yz"></i>yz plane · θ from +z towards +y <span class="plane-tag" id="tag-yz"></span><button type="button" class="export export-sm" data-png="polar-yz" aria-label="Download PNG of the yz plane">PNG</button></figcaption>
+              <div id="polar-yz" class="plot plot-polar"></div>
+            </figure>
+            <figure>
+              <figcaption><i class="sw sw-xy"></i>xy plane · φ from +x <span class="plane-tag" id="tag-xy"></span><button type="button" class="export export-sm" data-png="polar-xy" aria-label="Download PNG of the xy plane">PNG</button></figcaption>
+              <div id="polar-xy" class="plot plot-polar"></div>
+            </figure>
+          </div>
+        </div>
+        <div class="panel panel-3d">
+          <div class="panel-head">
+            <h2>3D pattern <span class="h2-note">drag to rotate, pinch or Ctrl + scroll to zoom</span></h2>
+            <span class="tools">
+              <span class="legend"><i class="sw sw-xz"></i>xz <i class="sw sw-yz"></i>yz <i class="sw sw-xy"></i>xy <i class="dot"></i>elements <i class="sw sw-dash sw-rx"></i>receiver</span>
+              <span class="zoom-group" role="group" aria-label="3D pattern zoom">
+                <button type="button" class="export" id="zoom-out" title="Zoom out" aria-label="Zoom out">−</button>
+                <button type="button" class="export" id="zoom-in" title="Zoom in" aria-label="Zoom in">+</button>
+                <button type="button" class="export" id="view-reset" title="Restore the initial rotation and zoom">Reset view</button>
+              </span>
+              <button type="button" class="export" data-png="plot3d">PNG</button>
+            </span>
+          </div>
+          <div id="plot3d" class="plot plot-3d"></div>
+        </div>
+        <div class="panel">
+          <div class="panel-head">
+            <h2>Radiated field</h2>
+            <span class="tools">
+              <span class="segmented wave-mode" id="wave-mode" style="grid-template-columns: 1fr 1fr" role="radiogroup">
+                <label><input type="radio" name="wave-mode" value="snapshot" checked /><span>Re{E(t)}</span></label>
+                <label><input type="radio" name="wave-mode" value="amplitude" /><span>|E|</span></label>
+              </span>
+              <button type="button" class="export" id="wave-play">Play</button>
+              <button type="button" class="export" data-png="wave">PNG</button>
+            </span>
+          </div>
+          <div class="wave-wrap">
+            <div id="wave" class="plot plot-uv"></div>
+            <p class="hint">
+              Field in the vertical plane containing the array, computed as the sum of the spherical waves
+              e<sup>−jkR</sup>/(kR) radiated by each element with its own amplitude and phase.
+              Interference is visible close to the elements; far away the wavefronts become locally plane
+              and travel in the direction of the main lobe. For large spacings the wavefronts of the grating
+              lobes appear as well. This is a scalar model: the reactive near field of the elements is not
+              included, and the color scale saturates close to them.
+            </p>
+          </div>
+        </div>
+        <div class="panel metrics-panel">
+          <div class="metrics-head">
+            <div id="metric-tabs" class="tabs" role="tablist" aria-label="Parameter groups"></div>
+            <span class="tools">
+              <button type="button" class="export" id="all-formulas" aria-pressed="false" title="Show the formula and its source next to every value">Show formulas</button>
+              <button type="button" class="export" id="pin-a" title="Keep the current configuration as a reference for comparison">Set as reference</button>
+              <button type="button" class="export" id="unpin-a" hidden>Clear reference</button>
+              <button type="button" class="export" data-csv="metrics">CSV</button>
+            </span>
+          </div>
+          <div id="metrics" class="metrics-wrap" role="tabpanel" aria-live="polite"></div>
+        </div>
+        <div class="panel">
+          <div class="panel-head">
+            <h2>Received power vs. distance</h2>
+            <span class="tools">
+              <span class="legend">Friis: −20 dB per decade · <i class="sw sw-dash sw-pmin"></i>sensitivity · shaded: near field</span>
+              <button type="button" class="export" data-png="link-plot">PNG</button>
+            </span>
+          </div>
+          <div id="link-plot" class="plot plot-psi"></div>
+        </div>
+        <div class="panel" id="uv-panel" hidden>
+          <div class="panel-head">
+            <h2>u-v map</h2>
+            <span class="tools">
+              <span class="legend">hemisphere z ≥ 0 seen from above</span>
+              <button type="button" class="export" data-csv="uv">CSV</button>
+              <button type="button" class="export" data-png="uv">PNG</button>
+            </span>
+          </div>
+          <div class="uv-wrap">
+            <div id="uv" class="plot plot-uv"></div>
+            <p class="hint">
+              Each point inside the circle is a direction: u = sinθ cosφ, v = sinθ sinφ, and the edge is θ = 90°.
+              Steering the array shifts the main lobe (○) without changing its shape, together with all its
+              replicas at intervals 1/d<sub>x</sub> and 1/d<sub>y</sub> (d in wavelengths). A replica that
+              enters the circle is a grating lobe (×).
+            </p>
+          </div>
+        </div>
+        <div class="panel" id="psi-panel">
+          <div class="panel-head">
+            <h2>ψ space</h2>
+            <span class="tools">
+              <span class="legend">ψ = kd cos α + φ · only the visible range is radiated</span>
+              <button type="button" class="export" data-png="psi">PNG</button>
+            </span>
+          </div>
+          <div id="psi" class="plot plot-psi"></div>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
